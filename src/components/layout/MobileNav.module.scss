@@ -1,0 +1,111 @@
+@use "../../styles/mixins" as *;
+
+.burger,
+.close {
+  width: var(--size-44);
+  height: var(--size-44);
+  place-items: center;
+  font-size: var(--fs-120);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--c-ink);
+}
+
+.burger {
+  display: none;
+  grid-column: 1;
+  grid-row: 1;
+  margin-left: calc(-1 * var(--space-10));
+}
+
+.close {
+  display: grid;
+  margin-left: calc(-1 * var(--space-12));
+}
+
+.drawer {
+  --drawer-width: var(--drawer-size);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+
+  &::backdrop {
+    background: var(--c-black);
+    opacity: calc(var(--drawer-backdrop) / 2);
+  }
+}
+
+.scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+
+  &::after {
+    content: "";
+    scroll-snap-align: end;
+    scroll-initial-target: nearest;
+  }
+}
+
+.sheet {
+  height: 100svh;
+  padding: var(--space-14) var(--space-24) max(var(--space-32), env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-bg);
+  color: var(--c-text);
+  scroll-snap-align: start;
+}
+
+@include down(lg) {
+  .burger {
+    display: grid;
+  }
+}
+
+@include motion-ok {
+  .scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .drawer {
+    timeline-scope: --drawer-fade;
+    animation: fadeBackdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fadeBackdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}

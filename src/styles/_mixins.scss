@@ -1,0 +1,31 @@
+@use "sass:map";
+@use "variables.module" as v with ($emit: none);
+
+@mixin down($size) {
+  @media (max-width: map.get(v.$breakpoints, $size)) {
+    @content;
+  }
+}
+
+@mixin touch {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin list-reset {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@mixin serif {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-regular);
+}

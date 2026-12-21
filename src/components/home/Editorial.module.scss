@@ -1,0 +1,55 @@
+@use "../../styles/mixins" as *;
+
+.band {
+  margin-top: var(--section-gap);
+  background: var(--c-surface);
+  padding-block: var(--section-gap);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap-editorial);
+  align-items: center;
+}
+
+.images {
+  display: grid;
+  gap: var(--space-12);
+  max-width: var(--size-480);
+
+  img {
+    width: 100%;
+
+    &:last-child {
+      width: var(--size-editorial-inset);
+      justify-self: end;
+    }
+  }
+}
+
+.quote {
+  margin: 0 0 var(--space-24);
+  @include serif;
+  font-size: var(--fs-quote);
+  line-height: var(--lh-quote);
+
+  em {
+    color: var(--c-emphasis);
+  }
+}
+
+.text {
+  margin: 0 0 var(--space-28);
+  max-width: var(--measure-46);
+}
+
+@include down(md) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .images {
+    max-width: none;
+  }
+}
