@@ -1,0 +1,139 @@
+@use "../../styles/mixins" as *;
+
+.group {
+  border: none;
+  margin: 0;
+  padding: var(--space-20) 0;
+  border-bottom: var(--line-thin) solid var(--c-line);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: var(--space-14);
+    font-size: var(--fs-070);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-heading);
+  }
+}
+
+.list,
+.sizes,
+.colors {
+  clear: both;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--size-36);
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: var(--fs-090);
+  color: var(--c-text);
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    color: var(--c-ink);
+  }
+}
+
+.box {
+  width: var(--size-16);
+  height: var(--size-16);
+  border: var(--line-thin) solid var(--c-control);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.option[aria-pressed="true"] .box {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+
+  &::after {
+    content: "";
+    width: var(--size-8);
+    height: var(--size-4);
+    border-left: var(--line-check) solid var(--c-white);
+    border-bottom: var(--line-check) solid var(--c-white);
+    transform: var(--check-mark);
+  }
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.size {
+  min-height: var(--size-40);
+  border: var(--line-thin) solid var(--c-control);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  font-size: var(--fs-082);
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease, color var(--t-fast) ease;
+
+  &:hover {
+    border-color: var(--c-ink);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+    color: var(--c-white);
+  }
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+}
+
+.color {
+  width: var(--size-28);
+  height: var(--size-28);
+  padding: 0;
+  border-radius: var(--radius-round);
+  border: var(--line-thin) solid var(--c-black-a50);
+  background: var(--swatch);
+  cursor: pointer;
+  transition: box-shadow var(--t-quick) ease;
+
+  &:hover {
+    box-shadow: var(--ring-hover);
+  }
+
+  &[aria-pressed="true"] {
+    box-shadow: var(--ring-active);
+  }
+}
+
+@include touch {
+  .size,
+  .option {
+    min-height: var(--size-44);
+  }
+}

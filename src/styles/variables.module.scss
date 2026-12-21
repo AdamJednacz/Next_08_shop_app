@@ -1,0 +1,273 @@
+@use "sass:map";
+
+$emit: export !default;
+
+$c-bg: #fbfaf8;
+$c-ink: #141414;
+$c-line: #e4e0d9;
+$c-white: #fff;
+$c-black: #000;
+$radius: 2px;
+$font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+
+$art-line: rgba(0, 0, 0, 0.16);
+$art-line-on-dark: rgba(255, 255, 255, 0.22);
+$art-outline: rgba(0, 0, 0, 0.08);
+$art-outline-light: rgba(0, 0, 0, 0.22);
+$art-shadow: rgba(0, 0, 0, 0.07);
+$art-shine: 0.28;
+$art-shade: 0.14;
+
+$breakpoints: (
+  sm: 520px,
+  md: 860px,
+  lg: 960px,
+  xl: 1080px,
+);
+
+@if $emit == root {
+  :root {
+    --c-bg: #{$c-bg};
+    --c-surface: #f4f2ee;
+    --c-studio: #efece7;
+    --c-ink: #{$c-ink};
+    --c-heading: #141414;
+    --c-text: #3d3d3b;
+    --c-muted: #65635d;
+    --c-line: #{$c-line};
+    --c-control: #85817a;
+    --c-accent: #141414;
+    --c-sale: #9e3b2a;
+    --c-danger: #b42318;
+    --c-success: #2f6b3f;
+    --c-black: #{$c-black};
+    --c-black-a14: rgba(0, 0, 0, 0.14);
+    --c-black-a15: rgba(0, 0, 0, 0.15);
+    --c-black-a50: rgba(0, 0, 0, 0.5);
+    --c-danger-bg: #fbefec;
+    --c-danger-ring: #b4231822;
+    --c-disabled: #cfcac2;
+    --c-emphasis: #5a5853;
+    --c-footer-tagline: #e9e6e1;
+    --c-footer-text: #b9b6b0;
+    --c-header-bg: color-mix(in srgb, var(--c-bg) 94%, transparent);
+    --c-ink-hover: #2c2c2a;
+    --c-invalid-bg: #fdf5f3;
+    --c-row-hover: #fafafa;
+    --c-stone: #b8b3aa;
+    --c-stone-ring: #b8b3aa22;
+    --c-success-bg: #eef4ef;
+    --c-success-ring: #2f6b3f22;
+    --c-swatch-border: #ccc;
+    --c-unavailable: #bdb8b0;
+    --c-warning: #b7791f;
+    --c-warning-ring: #b7791f22;
+    --c-white: #{$c-white};
+    --c-white-a92: rgba(255, 255, 255, 0.92);
+    --c-white-a94: rgba(255, 255, 255, 0.94);
+
+    --font-sans: #{$font-sans};
+    --font-serif: var(--font-serif-display), Georgia, "Times New Roman", serif;
+    --fs-062: 0.62rem;
+    --fs-064: 0.64rem;
+    --fs-065: 0.65rem;
+    --fs-068: 0.68rem;
+    --fs-070: 0.7rem;
+    --fs-072: 0.72rem;
+    --fs-074: 0.74rem;
+    --fs-075: 0.75rem;
+    --fs-078: 0.78rem;
+    --fs-080: 0.8rem;
+    --fs-082: 0.82rem;
+    --fs-085: 0.85rem;
+    --fs-088: 0.88rem;
+    --fs-090: 0.9rem;
+    --fs-092: 0.92rem;
+    --fs-body: 0.9375rem;
+    --fs-095: 0.95rem;
+    --fs-102: 1.02rem;
+    --fs-110: 1.1rem;
+    --fs-115: 1.15rem;
+    --fs-120: 1.2rem;
+    --fs-125: 1.25rem;
+    --fs-135: 1.35rem;
+    --fs-140: 1.4rem;
+    --fs-160: 1.6rem;
+    --fs-170: 1.7rem;
+    --fs-180: 1.8rem;
+    --fs-240: 2.4rem;
+    --fs-hero: clamp(2.5rem, 1.4rem + 4.2vw, 5rem);
+    --fs-input: max(1rem, 1em);
+    --fs-page-title: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
+    --fs-product-title: clamp(2.2rem, 1.6rem + 1.8vw, 3rem);
+    --fs-quote: clamp(2rem, 1.2rem + 2.4vw, 3.1rem);
+    --fs-section-title: clamp(2rem, 1.4rem + 2.2vw, 2.8rem);
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --lh-none: 1;
+    --lh-display: 1.02;
+    --lh-quote: 1.08;
+    --lh-heading: 1.1;
+    --lh-snug: 1.3;
+    --lh-body: 1.55;
+    --ls-tighter: -0.02em;
+    --ls-tight: -0.01em;
+    --ls-label: 0.12em;
+    --ls-wide: 0.14em;
+    --ls-wider: 0.16em;
+    --ls-logo: 0.42em;
+
+    --space-1: 1px;
+    --space-2: 2px;
+    --space-3: 3px;
+    --space-4: 4px;
+    --space-5: 5px;
+    --space-6: 6px;
+    --space-8: 8px;
+    --space-9: 9px;
+    --space-10: 10px;
+    --space-12: 12px;
+    --space-14: 14px;
+    --space-16: 16px;
+    --space-18: 18px;
+    --space-20: 20px;
+    --space-22: 22px;
+    --space-24: 24px;
+    --space-26: 26px;
+    --space-28: 28px;
+    --space-32: 32px;
+    --space-40: 40px;
+    --space-48: 48px;
+    --space-52: 52px;
+    --space-56: 56px;
+    --space-60: 60px;
+    --space-64: 64px;
+    --space-72: 72px;
+    --space-80: 80px;
+    --space-84: 84px;
+
+    --size-1: 1px;
+    --size-4: 4px;
+    --size-8: 8px;
+    --size-10: 10px;
+    --size-14: 14px;
+    --size-16: 16px;
+    --size-22: 22px;
+    --size-28: 28px;
+    --size-30: 30px;
+    --size-32: 32px;
+    --size-36: 36px;
+    --size-40: 40px;
+    --size-42: 42px;
+    --size-category-card: 42%;
+    --size-44: 44px;
+    --size-46: 46px;
+    --size-50: 50px;
+    --size-art-hero: 62%;
+    --size-art-thumb: 70%;
+    --size-72: 72px;
+    --size-art: 72%;
+    --size-editorial-inset: 82%;
+    --size-110: 110px;
+    --size-art-detail: 190%;
+    --size-200: 200px;
+    --size-220: 220px;
+    --size-340: 340px;
+    --size-480: 480px;
+    --size-500: 500px;
+    --size-560: 560px;
+    --size-720: 720px;
+    --size-auth-card: min(100%, 440px);
+    --measure-30: 30ch;
+    --measure-32: 32ch;
+    --measure-42: 42ch;
+    --measure-44: 44ch;
+    --measure-46: 46ch;
+    --measure-48: 48ch;
+    --measure-52: 52ch;
+
+    --container: min(1320px, 100% - 2 * clamp(16px, 4vw, 48px));
+    --section-gap: clamp(64px, 9vw, 128px);
+    --header-h: 72px;
+    --header-total: calc(var(--header-h) + 40px);
+    --gap-cart: clamp(24px, 4vw, 56px);
+    --gap-editorial: clamp(32px, 6vw, 96px);
+    --gap-grid: clamp(12px, 2vw, 24px);
+    --gap-shop: clamp(32px, 4vw, 64px);
+    --gap-split: clamp(32px, 5vw, 80px);
+    --pad-card: clamp(28px, 5vw, 48px);
+    --pad-hero: clamp(24px, 4vw, 48px);
+    --pad-not-found: clamp(64px, 12vw, 160px);
+    --pad-page: clamp(32px, 5vw, 64px);
+    --drawer-size: min(22rem, 85dvw, 100dvw - 24px);
+
+    --radius: #{$radius};
+    --radius-lg: 4px;
+    --radius-swatch: 6px;
+    --radius-round: 50%;
+    --radius-pill: 999px;
+    --line-thin: 1px;
+    --line-check: 1.5px;
+    --line: 2px;
+
+    --ring-active: 0 0 0 2px var(--c-bg), 0 0 0 3px var(--c-ink);
+    --ring-hover: 0 0 0 2px var(--c-bg), 0 0 0 3px var(--c-stone);
+    --shadow-tag: 0 8px 30px rgba(20, 20, 20, 0.06);
+    --header-backdrop: saturate(1.4) blur(10px);
+    --gradient-hero-glow: radial-gradient(90% 70% at 30% 30%, #f7f5f1 0%, transparent 70%);
+    --gradient-strike: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--c-line) 50%, transparent calc(50% + 0.5px));
+    --gradient-swatch-glow: radial-gradient(120% 80% at 50% 20%, #fbfaf8 0%, transparent 60%);
+    --fabric-sheen: radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.35), transparent 60%);
+    --fabric-weave: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px);
+    --fabric-weft: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 3px);
+    --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 4.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+    --icon-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23141414'/%3E%3C/svg%3E");
+    --ratio-square: 1;
+    --ratio-portrait: 4 / 5;
+
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --zoom-card: scale(1.05);
+    --zoom-category: scale(1.06);
+    --nudge-arrow: translateX(4px);
+    --lift-tag: translateY(-2px);
+    --quick-offset: translateY(8px);
+    --check-mark: rotate(-45deg) translate(1px, -1px);
+    --art-detail-shift: translate(12%, 22%);
+    --chevron-closed: -90deg;
+    --t-fast: 0.15s;
+    --t-quick: 0.2s;
+    --t-base: 0.25s;
+    --t-slow: 0.3s;
+    --t-slower: 0.6s;
+    --opacity-disabled: 0.45;
+
+    --z-sticky: 1;
+    --z-header: 50;
+    --z-skip: 100;
+  }
+}
+
+@if $emit == export {
+  :export {
+    bg: $c-bg;
+    ink: $c-ink;
+    line: $c-line;
+    white: $c-white;
+    black: $c-black;
+    radius: $radius;
+    fontSans: $font-sans;
+    sm: map.get($breakpoints, sm);
+    md: map.get($breakpoints, md);
+    lg: map.get($breakpoints, lg);
+    xl: map.get($breakpoints, xl);
+    artLine: $art-line;
+    artLineOnDark: $art-line-on-dark;
+    artOutline: $art-outline;
+    artOutlineLight: $art-outline-light;
+    artShadow: $art-shadow;
+    artShine: $art-shine;
+    artShade: $art-shade;
+  }
+}

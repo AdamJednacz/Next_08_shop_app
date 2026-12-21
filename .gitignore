@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local env (secrets)
+.env*.local
+.env*
+# SQLite database (created and seeded on first run)
+/data/
+
+# IDE
+.idea/
+.vscode/

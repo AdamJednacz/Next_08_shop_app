@@ -1,0 +1,141 @@
+@use "../../styles/mixins" as *;
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--gap-split);
+  align-items: stretch;
+  padding-block: var(--pad-hero) 0;
+  min-height: min(var(--size-720), calc(100svh - var(--header-h) - var(--size-36)));
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-24);
+}
+
+.title {
+  margin: 0;
+  @include serif;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-tighter);
+
+  em {
+    font-style: italic;
+    color: var(--c-emphasis);
+  }
+}
+
+.lead {
+  margin: var(--space-24) 0 var(--space-32);
+  max-width: var(--measure-44);
+  font-size: var(--fs-102);
+  color: var(--c-text);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-28);
+}
+
+.facts {
+  display: flex;
+  gap: var(--space-40);
+  margin: var(--space-48) 0 0;
+  padding-top: var(--space-24);
+  border-top: var(--line-thin) solid var(--c-line);
+
+  dt {
+    font-size: var(--fs-068);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  dd {
+    margin: var(--space-4) 0 0;
+    color: var(--c-heading);
+  }
+}
+
+.visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: var(--space-8);
+  padding: var(--space-48) var(--space-24) 0;
+  background:
+    var(--gradient-hero-glow),
+    var(--c-studio);
+  overflow: hidden;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  max-height: var(--size-560);
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.figureSecond img {
+  max-height: var(--size-500);
+}
+
+.tag {
+  position: absolute;
+  top: var(--space-24);
+  right: var(--space-24);
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-16);
+  background: var(--c-white-a92);
+  text-decoration: none;
+  font-size: var(--fs-085);
+  color: var(--c-heading);
+  box-shadow: var(--shadow-tag);
+  transition: transform var(--t-slow) var(--ease);
+
+  &:hover {
+    transform: var(--lift-tag);
+  }
+}
+
+.tagLabel {
+  font-size: var(--fs-064);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-sale);
+}
+
+.tagPrice {
+  color: var(--c-muted);
+}
+
+@include down(md) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: var(--space-24);
+  }
+
+  .copy {
+    padding-block: var(--space-16) 0;
+  }
+
+  .facts {
+    margin-top: var(--space-32);
+  }
+
+  .visual {
+    padding: var(--space-32) var(--space-16) 0;
+  }
+}

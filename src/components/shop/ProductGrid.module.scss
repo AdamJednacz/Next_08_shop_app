@@ -1,0 +1,60 @@
+@use "../../styles/mixins" as *;
+
+.grid {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-40) var(--gap-grid);
+}
+
+.empty {
+  padding: var(--space-64) var(--space-24);
+  text-align: center;
+  background: var(--c-surface);
+
+  p {
+    margin: 0 0 var(--space-20);
+    font-family: var(--font-serif);
+    font-size: var(--fs-160);
+    color: var(--c-heading);
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-56);
+}
+
+.pageButton {
+  min-width: var(--size-44);
+  min-height: var(--size-44);
+  border: var(--line-thin) solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: var(--fs-088);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--c-line);
+  }
+
+  &[aria-current="page"] {
+    border-color: var(--c-ink);
+    color: var(--c-ink);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+@include down(xl) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include down(sm) {
+  .grid {
+    gap: var(--space-28) var(--space-12);
+  }
+}

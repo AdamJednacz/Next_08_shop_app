@@ -1,0 +1,12 @@
+@use "../../styles/mixins" as *;
+
+.grid {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-grid);
+
+  @include down(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

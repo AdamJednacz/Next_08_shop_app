@@ -1,0 +1,39 @@
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio-portrait);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    var(--gradient-swatch-glow),
+    var(--c-studio);
+}
+
+.art {
+  width: var(--size-art);
+  height: auto;
+  transition: transform var(--t-slower) var(--ease);
+}
+
+.hero {
+  aspect-ratio: var(--ratio-portrait);
+
+  .art {
+    width: var(--size-art-hero);
+  }
+}
+
+.detail .art {
+  width: var(--size-art-detail);
+  max-width: none;
+  transform: var(--art-detail-shift);
+}
+
+.thumb {
+  aspect-ratio: var(--ratio-square);
+
+  .art {
+    width: var(--size-art-thumb);
+  }
+}

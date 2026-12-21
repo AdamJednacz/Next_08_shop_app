@@ -1,0 +1,63 @@
+@use "../../styles/mixins" as *;
+
+.section {
+  padding-top: var(--section-gap);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-32);
+}
+
+.title {
+  margin: 0;
+  @include serif;
+  font-size: var(--fs-section-title);
+}
+
+.grid {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-16);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-4);
+  text-decoration: none;
+
+  > :first-child {
+    margin-bottom: var(--space-12);
+  }
+
+  &:hover svg {
+    transform: var(--zoom-category);
+  }
+}
+
+.name {
+  font-weight: var(--fw-medium);
+  color: var(--c-heading);
+}
+
+.count {
+  font-size: var(--fs-080);
+  color: var(--c-muted);
+}
+
+@include down(md) {
+  .grid {
+    grid-template-columns: repeat(5, var(--size-category-card));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-8);
+
+    > li {
+      scroll-snap-align: start;
+    }
+  }
+}
